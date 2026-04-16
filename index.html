@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login Page</title>
+
+    <style>
+        body {
+            background-color: lightgray;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 50px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            width: 200px;
+        }
+
+        button {
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box" id="loginBox">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Enter Username"><br>
+    <input type="password" id="password" placeholder="Enter Password"><br>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<div class="box" id="welcomeBox" style="display:none;">
+    <h2 id="welcomeText"></h2>
+</div>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    // simple check (you can change this)
+    if(user === "" || pass === "") {
+        alert("Please enter username and password!");
+    } else {
+        // hide login
+        document.getElementById("loginBox").style.display = "none";
+
+        // show welcome
+        document.getElementById("welcomeBox").style.display = "block";
+        document.getElementById("welcomeText").innerText = "Hi, " + user + " 👋";
+    }
+}
+</script>
+
+</body>
+</html>
